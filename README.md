@@ -1,12 +1,16 @@
-# 🎯 Custom Helm Charts for Kubernetes Applications
+# Local Helm Chart Packaging and Publishing Lab
 
-[![LinkedIn](https://img.shields.io/badge/Connect%20with%20me%20on-LinkedIn-blue.svg)](https://www.linkedin.com/in/aman-devops/)
-[![Discord](https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/jdzF8kTtw2)
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@amanpathakdevops)
-[![GitHub](https://img.shields.io/github/stars/AmanPathak-DevOps.svg?style=social)](https://github.com/AmanPathak-DevOps)
+[Upstream attribution](UPSTREAM.md) · [MIT license](LICENSE)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-Helm-blue)](https://kubernetes.io/)
 [![GitHub license](https://img.shields.io/github/license/AmanPathak-DevOps/Helm-Charts)](https://github.com/AmanPathak-DevOps/Helm-Charts/blob/main/LICENSE)
-[![Blog Link](https://img.shields.io/badge/Guide-Medium-green)](#comprehensive-guide)
+
+## Verified local publishing workflow (29 November 2026)
+
+```bash
+bash scripts/verify-packages.sh
+```
+
+Both inherited charts passed lint and rendering. The script packaged both charts, generated a temporary Helm repository index, served it only on `127.0.0.1:18088`, fetched both packages with Helm, verified byte equality, and rendered the downloaded archives. It removed the temporary repository after the test. GitHub CI repeats these checks; no GitHub Pages publication, external registry or workload deployment occurred. The inherited images themselves were not run or verified.
 
 ![Architecture Banner](assets/Architecture.png)
 ## 🚀 Introduction
@@ -24,7 +28,7 @@ The main goal of this project is to:
 
 ## 📘 Comprehensive Guide
 
-For a complete step-by-step guide on how to create, package, and publish your Helm charts, refer to my detailed guide on Medium:  
+For the original step-by-step guide by Aman Pathak, see Medium:
 🔗 [Comprehensive Guide on Medium](https://amanpathakdevops.medium.com/how-to-package-and-publish-your-custom-helm-charts-a-hands-on-tutorial-c922c54f94a4)
 
 This guide will walk you through:
