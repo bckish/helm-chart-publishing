@@ -12,6 +12,16 @@ bash scripts/verify-packages.sh
 
 Both inherited charts passed lint and rendering. The script packaged both charts, generated a temporary Helm repository index, served it only on `127.0.0.1:18088`, fetched both packages with Helm, verified byte equality, and rendered the downloaded archives. It removed the temporary repository after the test. GitHub CI repeats these checks; no GitHub Pages publication, external registry or workload deployment occurred. The inherited images themselves were not run or verified.
 
+## Local OCI chart registry (30 November 2026)
+
+```bash
+bash scripts/verify-oci.sh
+```
+
+Requires Docker, Helm, Python 3 and curl. The script starts a digest-pinned Distribution 3.1.2 registry bound exclusively to a randomly allocated loopback port, packages the inherited charts, and publishes them under a synthetic local namespace. It independently checks the registry manifest SHA-256 and the chart layer SHA-256, pulls by the exact immutable manifest digest, compares the archives and rendered YAML, and confirms that a nonexistent digest cannot be pulled. All registry state and temporary packages are removed on exit. Plain HTTP is used only on the local loopback fixture; a real registry requires TLS, identity and access controls.
+
+Verified with Helm v4.2.3: both `go-portfolio-app` and `tetris-game` v0.1.0 passed lint, local push, digest validation, digest-addressed pull, byte equality, rendering equality and missing-digest rejection. The prior indexed HTTP lab also passed. No public registry publication, chart installation, paid service or deployment was performed. See the [Helm OCI registry documentation](https://helm.sh/docs/topics/registries/).
+
 ![Architecture Banner](assets/Architecture.png)
 ## 🚀 Introduction
 
